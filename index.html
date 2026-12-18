@@ -191,12 +191,31 @@ function tone(fs) {
 let esVoice = null;
 function pickVoice() { const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_]ES/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, slow) {
-  if (!('speechSynthesis' in window) || !text) return;
+// Audios liegen fertig in audio/ (erzeugt mit build_audio.sh). Name = Hash des Textes.
+const cleanSay = t => String(t).replace(/\([^)]*\)/g, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
+const hash = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, '0'); };
+const AUD = new Audio(); AUD.preload = 'auto';
+let unlocked = false, sayTok = 0;
+document.addEventListener('pointerdown', () => { if (unlocked) return; unlocked = true; AUD.src = 'audio/silence.m4a'; AUD.play().catch(() => {}); }, true);
+function tts(text, slow) {
+  if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/\([^)]*\)/g, '').replace(/_+/g, ' '));
+  const u = new SpeechSynthesisUtterance(text);
   u.lang = 'es-ES'; if (esVoice) u.voice = esVoice; u.rate = slow ? .6 : .9;
-  speechSynthesis.speak(u);
+  setTimeout(() => speechSynthesis.speak(u), 60);
+}
+function say(text, slow) {
+  const c = cleanSay(text || ''); if (!c) return;
+  const tok = ++sayTok; let fell = false;
+  const fallback = () => { if (fell || tok !== sayTok) return; fell = true; tts(c, slow); };
+  try {
+    AUD.pause();
+    AUD.onerror = fallback;
+    AUD.src = 'audio/' + hash(c.toLowerCase()) + '.m4a';
+    AUD.playbackRate = slow ? .65 : 1;
+    try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
+    const p = AUD.play(); if (p) p.catch(err => { if (err && err.name !== 'AbortError') fallback(); });
+  } catch (e) { fallback(); }
 }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]'); if (s) { say(s.dataset.say, !!s.dataset.slow); return; }
@@ -462,7 +481,6 @@ const BAUS = [
   ['7 Urlaub: Präsens + Perfekt', t => /vacaciones/.test(t) && /\b(he|has|ha|hemos|habéis|han) \S+(ado|ido|cho|sto|to|rto)\b/.test(t)],
   ['8 Pläne mit ir a', t => /\b(voy|vas|va|vamos|vais|van) a \S+(ar|er|ir)\b/.test(t)],
 ];
-const SAMPLE = 'Me llamo Lucía y tengo veintidós años. Vivo en Hamburgo con mi hermana. Estudio Biología en la universidad y trabajo los sábados en una cafetería. Soy simpática y bastante deportista. Normalmente me levanto a las siete y voy a la universidad en bicicleta. Por la noche cocino y escucho música. Mi familia es grande: tengo dos hermanos y muchos primos. Me gusta bailar, correr y viajar. En vacaciones nado en el mar y visito ciudades. Este verano he viajado a Portugal con mis amigas. Hemos comido pescado, hemos visto playas preciosas y he hablado mucho español. El próximo verano voy a ir a Argentina. Voy a conocer Buenos Aires, voy a visitar a una amiga y voy a probar la carne argentina.';
 function essay() {
   window.scrollTo(0, 0);
   app.innerHTML = `<button class="back" id="bk">← Zurück</button><h1>📝 Aufsatz-Trainer</h1>

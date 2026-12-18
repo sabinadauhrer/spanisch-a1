@@ -1,0 +1,537 @@
+8e9253df	Me llamo Lucía y tengo veintidós años. Vivo en Hamburgo con mi hermana. Estudio Biología en la universidad y trabajo los sábados en una cafetería. Soy simpática y bastante deportista. Normalmente me levanto a las siete y voy a la universidad en bicicleta. Por la noche cocino y escucho música. Mi familia es grande: tengo dos hermanos y muchos primos. Me gusta bailar, correr y viajar. En vacaciones nado en el mar y visito ciudades. Este verano he viajado a Portugal con mis amigas. Hemos comido pescado, hemos visto playas preciosas y he hablado mucho español. El próximo verano voy a ir a Argentina. Voy a conocer Buenos Aires, voy a visitar a una amiga y voy a probar la carne argentina.
+1cddb03f	hace calor
+b382ab2a	hace frío
+c5a12bba	llueve
+088d7196	nieva
+c1591376	hay niebla
+aec7c2a4	hace sol
+4ae71d35	hace viento
+453493a1	está nublado
+411a044b	hay tormenta
+769ad711	la primavera
+6d4e9f47	el verano
+a413351c	el otoño
+86f86efa	el invierno
+b0b799fc	Llueve.
+04d2d181	Hace viento.
+81fc2ac3	Hace calor.
+154727ea	En Londres hay niebla.
+f163b2b9	Hoy está nublado.
+d32b54d3	En verano hace mucho calor.
+b34fb600	Llueve y hace frío
+571bae3d	En verano hace calor
+5592550d	En invierno nieva
+1b8d0181	En invierno hace mucho frío y nieva.
+0176f8aa	Hoy está nublado y hace viento.
+ac99e35d	¿Qué tiempo hace?
+411a658a	en
+9e951fd9	en verano
+885dc268	en invierno
+0e2bb9a6	calor
+928bcba1	frío
+9ed6ab11	hace mucho calor
+de84d90a	muy
+1fa10079	la montaña
+0942310e	el río
+bbaa70c9	el lago
+9d8617ec	el mar
+9e6b719f	la playa
+1284096d	el volcán
+a680266d	el desierto
+f7f5c025	la isla
+37df2111	el bosque
+29b33b5d	Veo el mar y la playa
+9b8709c5	Es un volcán
+bcc97e14	En la isla hay una playa y un volcán.
+a07e38cb	la montaña, la playa, la isla
+1f64dbeb	el mar, el río, el volcán, el desierto, el bosque
+f042e6e8	Es una montaña. Es un volcán.
+58e8e7fa	la biblioteca
+7588f494	la fotocopiadora
+19cada87	la secretaría
+f22499d2	la matrícula
+1bcb576d	el aula
+a3368a8e	la facultad
+2cc33298	los servicios
+a3894c15	el préstamo de libros
+c0452002	la parada de autobús
+c3fd9414	la cafetería
+79c0569f	un café
+c3fa346f	una fotocopiadora
+6fa920ef	una biblioteca
+31f9e711	una parada de autobús
+e1255e2c	La biblioteca está al lado de la cafetería
+b6746fd4	¿Dónde está la secretaría?
+82187332	la cafetería, el café
+83b820fa	los servicios, el baño
+d3582e55	una biblioteca, un café
+3f1a6264	el
+0cd0480e	a la derecha de
+233707aa	a la izquierda de
+7fc9d9b1	al lado de
+7a0e12dd	enfrente de
+e6c403a7	entre
+d950b741	delante de
+786c4dbb	detrás de
+29d8561b	encima de
+5e71168f	debajo de
+c0112b71	lejos de
+6beafde6	La farmacia está al lado del banco.
+3089ac8d	El banco está al lado de la farmacia.
+98e9b4a8	El hotel está enfrente del cine.
+a5c56453	Vivo cerca de la universidad.
+63668028	cerca de
+21324ecd	El banco está enfrente del café
+18e0d26c	La farmacia está al lado del banco
+25322f59	El banco está enfrente del café.
+fa8f5ef5	La farmacia está entre el café y la universidad.
+e7f6e0c0	El parque está enfrente de la farmacia.
+d4bd6326	El parque está entre el banco y la parada.
+11515096	El hotel está cerca de la playa.
+68d7f95f	El gato está debajo de la mesa.
+8bb017e0	entre ... y ...
+d8f6f91c	¿Dónde está?
+36890e30	al lado del banco
+f88934de	al lado de la farmacia
+36f32338	madre
+9cd816bf	tío
+013e253e	primo
+09aed449	abuelo
+2b75c485	hermano
+c31f5e5e	médico
+d4621841	camarero
+6941238b	periodista
+28e1d0c4	enfermera
+74bd46fd	cocinero
+e0100658	lunes
+dd91f2f1	martes
+2b12c24e	miércoles
+0098b953	jueves
+ca976fab	viernes
+4f55eeec	pan
+0ed0d71c	queso
+0b7fa9e2	pescado
+8c0b07e8	carne
+a8cf8cd4	leche
+3e3ceac0	julio
+5d8a27b9	sábado
+3f342257	madre, padre, hermano, tío, primo, abuelo
+e809bfd1	médico, profesor, camarero, periodista, enfermera, cocinero
+c93ad6e6	lunes, martes, miércoles, jueves, viernes, sábado, domingo
+3b28fe9c	enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre
+15de8c32	pan, queso, pescado, carne, agua, leche, cerveza
+09a4b5ff	frío, calor, lluvia, nieve, viento
+886966a9	simpático, serio, alto, deportista, trabajador
+1e8953ec	quince
+20d19be9	dieciséis
+f2478b36	veintidós
+9403dac8	veintisiete
+7fae2261	treinta y tres
+c9b6e7ab	cincuenta y nueve
+c8a72952	setenta y cuatro
+a999268a	noventa y ocho
+f6997c06	Cien
+b237b58f	cuarenta y seis
+c2801e4e	diecinueve
+e3e53e2a	ochenta y uno
+92a01ee6	catorce
+afbc555e	treinta
+b627d1e2	cuarenta
+b4f2cb49	cincuenta
+af3ec79a	sesenta
+e5f2e0f8	noventa
+9188b0c4	once
+32eb4490	doce
+0614ba72	trece
+00a79fa8	veinte
+732f2f8c	setenta y siete
+5b799233	cuarenta y dos
+e15d8dee	dieciocho
+3bfcd945	sesenta y cinco
+45b0d8fe	cero
+51d4a16f	uno
+da68aa25	dos
+578b1233	tres
+47a791d3	cuatro
+6be02e6f	cinco
+6763f5f5	seis
+227b7ec7	siete
+334bb4d6	ocho
+f9093446	nueve
+4e332f31	diez
+9d9560f3	setenta
+21dc0c49	ochenta
+f0513fce	trescientos cincuenta mil
+92f7b1bf	once millones
+76b225ec	un millón doscientos mil
+a5a19c0e	seis mil trescientos
+3867cf34	dos millones setecientos mil
+0858ed28	doce millones quinientos mil
+d4ad56e5	ciento cincuenta
+02bf29bc	novecientos mil
+dfbdc1a9	tres millones cuatrocientos mil
+0077620b	setecientos mil
+0edf384f	cuatro millones quinientos mil
+677f2033	dos mil
+f8129a4a	quinientos
+0625b1fb	ciento uno
+1b2ce7dd	un millón
+1f76f037	ochocientos mil
+add72196	un millón quinientos mil
+4543d267	setecientos cincuenta
+eab27dd8	doscientos
+69acd7f2	trescientos
+ef924212	cuatrocientos
+583154c8	seiscientos
+9ac336ed	setecientos
+93399889	ochocientos
+d5f62bd2	novecientos
+d8ff16bc	trescientos cincuenta
+cb8f487d	mil
+58164255	dos mil, seis mil
+66077f34	un mil
+198fb2bc	dos millones
+631a3acc	dos millones de turistas
+3ae6d82c	millón/millones
+625fbe01	yo
+cf44931b	tú
+c99a9dfb	ella
+9db50220	nosotros
+de617352	ellos
+89fb37ff	Yo he hablado con Ana.
+331a5b6c	Tú has comido mucho.
+4c84fba3	Ella ha vivido en Lima.
+de99a41f	Nosotros hemos visitado el museo.
+966512e8	Vosotros habéis estudiado mucho.
+56de97ed	Ellos han salido.
+b657c3ef	Ellas han llamado a su madre.
+66674599	Tú has comido paella.
+0de45041	Nosotros hemos vivido en Madrid.
+a3407aff	Mi hermano ha visitado el museo.
+1886c09e	Vosotros habéis trabajado mucho.
+b2eb9dac	Ellas han hablado.
+6698c30b	Ana no ha llamado a su madre
+6b611148	Ana no ha limpiado el salón
+32a74d24	Hoy he trabajado mucho
+0cb844ea	¿Ya has comido?
+5733318b	he hablado
+88b06c28	has comido
+f820ee4f	ha vivido
+8facbfbe	hemos visitado
+52df5ec5	habéis estudiado
+cf2a237e	han salido
+76fab318	hablar → hablado
+0091be10	comer → comido
+3bf9326c	vivir → vivido
+9b5a270a	ellas han hablado
+761ce6bb	hablados
+7c3b36c4	No he comido.
+79e30cf0	Ya la he visto.
+afec44a2	hoy, esta mañana, este fin de semana, ya, todavía no, nunca, alguna vez
+54a0b8b0	hacer
+82306882	ver
+8619d460	escribir
+d82974f4	decir
+d7e45753	volver
+3be96e7d	poner
+47283988	romper
+c30e11e9	comer
+2e88febe	hecho
+301799d8	visto
+72601fa2	escrito
+31e48486	dicho
+1fabbd8c	vuelto
+6320f7db	puesto
+163b65b3	roto
+eb140eb7	salido
+1c2e969d	estudiado
+0a67c2b0	Nosotros hemos hecho la compra.
+988994da	Ella ha escrito un correo.
+a328ba80	¿Has visto la película?
+a25a93b0	Mi hermano ha vuelto a casa.
+85d0d84a	He roto el vaso.
+35fe4f63	¿Qué has dicho?
+7fe253ed	Yo he puesto la mesa.
+ed709319	Hemos visto una película
+456dcd5b	¿Qué has hecho?
+fe311dcb	salir → salido, ir → ido, estar → estado, tener → tenido
+ea359018	vosotros
+11046b99	Mañana yo voy a descansar.
+cdbf876d	Tú vas a estudiar.
+9865c880	Ella va a cenar.
+4f7c8608	Nosotros vamos a visitar Madrid.
+acc040f1	Vosotros vais a bailar.
+40e26e92	Ellos van a descansar.
+63d9cc04	Mañana voy a viajar.
+0f51936a	Esta noche nosotros vamos a salir.
+d23164cd	El sábado mis padres van a cocinar.
+b3df5e9d	voy a estudiar
+68df8ea4	El sábado vamos a bailar
+6bfedd95	El próximo verano voy a viajar a España
+146d0153	Esta noche vas a cocinar
+65e8fcc3	voy a viajar
+cf657e3d	vas a estudiar
+71962d1a	va a cenar
+97be0306	vamos a visitar
+f4f4a13a	vais a bailar
+a3f0be89	van a descansar
+4bb48e1f	mañana, esta noche, el sábado, el próximo verano, el año que viene
+5647ebab	he desayunado
+9e98fc27	voy a cenar
+625483b4	Hola, me llamo Carmen. Esta mañana he desayunado café con tostadas.
+860939ae	Hoy he hablado con mi hermano por teléfono.
+e5b968f8	Esta noche voy a cenar en un restaurante italiano.
+3146f1bb	El sábado vamos a ir a la playa.
+01cff774	Este fin de semana he visitado a mis abuelos.
+51675129	Todavía no he visto la nueva película.
+f5fe08d9	A las ocho voy a estudiar en la biblioteca.
+4ff6130d	He comido paella a las dos.
+4b39932f	Mañana mi novio va a cocinar pescado.
+1f16ad88	Hoy he trabajado mucho y estoy cansada.
+3bdfede3	El próximo verano voy a viajar a México con mi hermana.
+684ab553	Hemos bailado mucho.
+20facd83	Vamos a bailar mucho.
+7dc3c235	Ya he hecho los deberes.
+b7c8c90b	Mis amigos van a llegar a las nueve.
+b2854471	Esta mañana me he levantado a las seis.
+7e75b155	Hemos comido pescado
+abe162c8	novio
+8fde6d40	Voy a Berlín.
+16f4f074	Estoy en casa.
+64917c07	Mi madre es de Georgia.
+763f4176	Vivo en Alemania.
+4fa78057	Viajo en autobús.
+d5fcdb7a	Voy a la universidad a pie.
+7b11db7b	Vengo de Colombia.
+f7417377	Llego a Madrid a las diez.
+7a7ad5db	Vuelvo a casa.
+f16c3cf3	Es el libro de Ana.
+8ab2abc2	Voy a clase en bici.
+be482558	Soy de Lima.
+cc5c1976	Estamos en la playa.
+ec07abab	Ana trabaja en una cafetería.
+a456e3a9	Mañana vamos a Sevilla.
+f0bccf24	viajo en tren
+b68b7fa4	Soy de Alemania y vivo en Madrid
+71a1a7b7	Vuelvo a casa
+3699a3c0	Voy a Perú. Llego a Madrid. Vuelvo a casa.
+6462d096	Vivo en Alemania. Viajo en autobús.
+b2a46f42	Soy de Lima. Vengo de Colombia.
+7f4ac81f	ir a, llegar a, volver a, venir de, ser de, vivir en, estar en
+b75ccc95	en tren, en bici
+e4fec2e5	Es muy simpático.
+edb4af7d	Tiene muchas amigas.
+17db9d0f	Come mucho.
+708aa3bc	El hotel es muy caro.
+bd80666d	Hay muchos turistas.
+845f3fb9	Tengo mucho dinero.
+0ff9f961	Compra mucha ropa.
+bdda4476	Estoy muy bien.
+07a5fdd1	Hoy hace mucho calor.
+4161786a	Mi casa está muy lejos.
+eb43d069	Trabajas mucho.
+0625114d	Tengo muchos zapatos.
+6926c8da	Hay mucha gente en la plaza.
+88445292	Las chicas son muy altas.
+c5bee29a	Tenemos muchos problemas.
+b2114dc6	La película es muy interesante.
+25bab184	Es muy simpático y tiene muchos amigos
+d1e95f2c	muy caro, muy bien
+1d2e8a77	mucho dinero, mucha ropa, muchos zapatos, gasta mucho
+61659ce9	mucho
+ffabde7e	De Madrid vienen 2.500 personas: muchas personas.
+c2aa1312	De La Rioja vienen 0 estudiantes: No viene ningún estudiante.
+aff9c39f	De Soria vienen 4 estudiantes: pocos estudiantes.
+b2426490	Hay 300 coches en una calle pequeña: Hay demasiados coches.
+bd928ad5	Vienen 80 personas : bastantes personas.
+d72a801a	No hay ninguna persona.
+448d6402	No hay ningún problema.
+9270ee9c	Solo vienen 3 chicas: pocas chicas.
+f82c1989	Hay demasiadas personas en el bar.
+ecf5866e	muchos
+7f4f5738	bastantes
+8a4b0c9b	demasiados
+744e43e3	pocos
+dd49dcf3	ningún
+38c40c40	pocos turistas
+14254c14	demasiados coches
+6b641518	No hay ningún problema
+3bd979a4	muchos / muchas
+c2183d9e	demasiados / demasiadas
+f15022fc	pocos / pocas
+6b644f16	ningún / ninguna
+46d398bc	En el pueblo hay una iglesia.
+d902a67c	La iglesia es muy antigua.
+ffea547f	La iglesia está en la plaza.
+c63076d4	¿Dónde están los baños?
+6d65ce05	En mi calle hay muchos bares.
+8f9188b4	El museo está en la plaza.
+cbee2872	Yo soy de Lima.
+fde3d4b7	Nosotros estamos contentos.
+13d12b6f	La casa es blanca.
+89902bff	¿Dónde está el hotel?
+db3ae454	Tú eres muy simpático.
+946db87f	Ellos son estudiantes.
+9b048b60	Vosotros estáis en casa.
+3cd0265c	¿Hay un supermercado cerca?
+37590060	En la ciudad hay una plaza La plaza es muy grande
+0f3a7603	Hay una plaza. Hay muchos bares.
+1b080970	La casa es blanca. Soy de Lima.
+78ec6c43	El hotel está cerca. Estoy contento.
+d536292a	soy
+498f62ce	eres
+461a6d69	es
+23c71240	somos
+fd6a268b	sois
+e0363a7b	son
+271d94d2	El museo está en la plaza
+5369021f	Hay un museo en la plaza
+49c8c60b	sigue todo recto
+0761ae9e	gira a la derecha
+b1913dca	cruza
+386ed73e	toma
+33f3118d	en la esquina
+d9640bac	Sigue todo recto hasta el banco y gira a la izquierda
+591cf61f	Cruza la plaza
+47c93f0e	Toma la primera calle a la derecha
+8c3d73da	Pasa por delante de la farmacia
+bff8baa1	El bar está en la esquina, enfrente del cine.
+d18a6bf7	Toma la segunda calle a la izquierda.
+38b48471	Sigue todo recto hasta la plaza.
+b85774c0	Sigue todo recto y toma la segunda calle a la izquierda.
+4bd140a1	Cruza la plaza y gira a la derecha.
+9efcf7c7	Sigue todo recto. / Sigue derecho.
+e02bb51b	Gira a la derecha / a la izquierda.
+79978f23	Cruza la plaza.
+b8bd891c	Pasa por delante de la farmacia.
+3368cfbe	Toma la primera calle.
+f463a521	hasta la plaza
+333f36cf	la primera / segunda calle
+0e58e3f2	er/sie
+c0f34787	Alba es más grande que Brisa.
+f159af3e	Es tan alto como yo.
+91a809f4	Este café es mejor que el otro.
+611bc636	Este restaurante es peor que el otro.
+48046320	Mi hermano es mayor que yo.
+650ce00b	Mi hermana es menor que yo.
+93a55d50	Madrid 3 Mio., Sevilla 0,7 Mio.: En Madrid hay más habitantes que en Sevilla.
+90fbe688	Madrid 3 Mio., Sevilla 0,7 Mio.: Sevilla es la ciudad menos grande.
+259bb5c4	Alba es la ciudad más grande.
+bdab3347	Cima es la ciudad menos grande.
+25f38d88	En Cima hay menos habitantes que en Brisa.
+f6c72695	En Alba hay más habitantes que en Brisa.
+fb902a93	Alba es más grande que Brisa
+93a192a4	Es tan alto como yo
+6812d692	Este café es mejor que el otro
+3ff45c0e	mejor
+b7fd0a63	peor
+f049963b	mayor
+9307bd9a	menor
+11c640eb	En Cima hay menos universidades que en Brisa.
+8b255484	Brisa es la ciudad más calurosa.
+c4d98a24	Cima es la ciudad menos calurosa.
+88015fa9	el/la más
+e8238fc8	el/la menos
+8a16ef6c	Nosotros comemos paella.
+2b4c903d	Ellos viven en Berlín.
+a25f56e5	Tú hablas español.
+6487e2c4	Vosotros coméis mucho.
+a7a9cee5	Ella vive en Madrid.
+3c955d8a	Vosotros habláis alemán.
+49f52e11	Nosotros vivimos en Hamburgo.
+8e5bb088	Yo estudio Biología.
+aab2077a	Mis padres trabajan mucho.
+b1e68c55	Vosotros vivís en Madrid.
+39bc639a	Nosotros comemos pescado.
+8bed06c2	Yo escucho música.
+7da96e92	Vivimos en Hamburgo y hablamos alemán
+e4d11191	hablo
+2f104204	hablas
+ded1081f	habla
+a0aa66f8	hablamos
+1256f423	habláis
+341049e3	hablan
+a70ce3ce	Ella vuelve tarde.
+9b5202b2	Nosotros almorzamos a las dos.
+bdcf1a8f	Yo duermo ocho horas.
+e98cbae1	Tú quieres un café.
+77ddc6d3	Yo prefiero el té.
+6402cfdb	Nosotros empezamos a las nueve.
+1b1b1755	Ellos piden paella.
+0bf99ea4	La clase empieza a las diez.
+5be5f88a	Yo almuerzo a la una.
+0fac996f	Yo me levanto a las siete.
+55020f57	Ella se ducha por la mañana.
+7da0f91c	Nosotros nos acostamos tarde.
+f128ab5f	Tú te vistes rápido.
+1c4486d3	Vosotros os levantáis temprano.
+83ef544c	Nosotros volvemos a casa.
+eccff8ce	Vosotros queréis un café.
+c952b1d1	Yo pido un bocadillo.
+5652cb96	Él se acuesta a las once.
+ef020ce5	Me levanto a las siete y me ducho
+dac64e01	almuerzo, vuelvo, duermo
+279c52d3	empiezo, quiero, prefiero
+f158462a	me visto, pido
+603b7268	me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan
+01428f04	acostarse, ducharse, vestirse
+6d916200	salir
+aab8afe5	venir
+1317f01a	saber
+f6513719	Yo hago la compra.
+587c1c03	Yo salgo a las ocho.
+b8c84729	Yo tengo dos hermanos.
+f8566dd8	Yo vengo de Madrid.
+4c376ca2	Yo no sé.
+6adc6fb1	Yo pongo la mesa.
+81ad78d8	Yo veo la tele.
+86e9067b	Yo voy a la universidad.
+fad8120c	Vosotros salís a las ocho.
+3e67d0d8	Son las seis y cuarto
+23f80dc2	es la una
+55f7eb90	son las tres y media
+06a45ff2	Son las nueve menos cuarto
+d8df76a4	a las siete
+0cd15578	Son las diez y media.
+47912130	Son las cuatro y cuarto.
+11ee6954	Son las ocho menos cuarto.
+efa796b0	hago
+3ee4f608	pongo
+77305731	veo
+cb933fd2	tengo
+eb4e7b16	y cuarto
+f825b970	y media
+15fdc70d	menos cuarto
+ea88db8c	¿Qué hora es?
+908c41e9	Es la una y media
+ee60d09f	Me llamo Lucía y tengo veintidós años
+c02c8dbf	Vivo en Hamburgo con mi hermana
+3ce095ee	Estudio Biología en la universidad
+4d98308e	Mi amiga es simpática y divertida
+a2232da9	Me levanto a las siete
+669aeed8	Me gusta bailar
+9bb4d87d	Me gustan los museos
+2b4df22a	En vacaciones nado en el mar
+e75bf243	El próximo verano voy a visitar Argentina
+77ae8fff	Por la noche cocino y escucho música
+28b5fee7	Mi madre es simpática.
+0b0b5654	Mis amigos son simpáticos.
+70b08aa9	Me gustan los museos.
+c5c42bb4	Me gusta correr.
+b2f03691	pero
+4d4541ef	porque
+58b5661f	también
+639244a8	Me llamo ... y tengo ... años.
+a00c3b96	Vivo en ... con ...
+d4f5f201	Estudio ... en la universidad. Trabajo como ...
+c6948be0	Mi amiga es simpática y divertida.
+888a3d5b	Me levanto a las ... y voy a ...
+8d5b7196	Mi familia es ... Me gusta bailar, correr y viajar.
+84858af4	En vacaciones nado en el mar. Este verano he viajado a ...
+a853d09b	El próximo verano voy a ir a ... Voy a visitar ...
+fc0c4ef4	y
+b3eca0e5	normalmente
+9a9794c3	luego
+e6ba8d7a	por la noche
+8b7e53f9	simpática / simpático / simpáticos
+d4ea3d28	y, o, un, una

@@ -638,3 +638,5 @@ ${tbl('Nr.|Baustein|Zeitform|Satzanfang', ['1|Name und Alter|Präsens|Me llamo .
     ],
   },
 ];
+
+const SAMPLE = 'Me llamo Lucía y tengo veintidós años. Vivo en Hamburgo con mi hermana. Estudio Biología en la universidad y trabajo los sábados en una cafetería. Soy simpática y bastante deportista. Normalmente me levanto a las siete y voy a la universidad en bicicleta. Por la noche cocino y escucho música. Mi familia es grande: tengo dos hermanos y muchos primos. Me gusta bailar, correr y viajar. En vacaciones nado en el mar y visito ciudades. Este verano he viajado a Portugal con mis amigas. Hemos comido pescado, hemos visto playas preciosas y he hablado mucho español. El próximo verano voy a ir a Argentina. Voy a conocer Buenos Aires, voy a visitar a una amiga y voy a probar la carne argentina.';

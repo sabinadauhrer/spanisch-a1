@@ -4,4 +4,4 @@ Lern-App für die Spanisch-A1-Klausur (Universo.ele A1, Lektion 1–7) – im St
 
 Die App: https://sabinadauhrer.github.io/spanisch-a1/
 
-Neue Aufgaben kommen in `data.js`.
+Neue Aufgaben kommen in `data.js`. Danach `./build_audio.sh` ausführen (macOS), damit die neuen Sätze als Audio-Datei erzeugt werden.
