@@ -179,15 +179,10 @@ const streakNow = () => (S.last === today() || S.last === yesterday()) ? S.strea
 function resetDay() { if (S.day !== today()) { S.day = today(); S.dayxp = 0; } }
 
 // ── Ton & Sprache
-let ac;
-function tone(fs) {
-  if (!S.sound) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const t = ac.currentTime;
-    fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .09; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.16, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .25); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .3); });
-  } catch (e) {}
-}
+// Töne als kleine Dateien (kein Web Audio: das schaltet auf dem iPhone sonst im Lautlos-Modus alles stumm)
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+const SFX = { good: new Audio('audio/good.m4a'), bad: new Audio('audio/bad.m4a'), done: new Audio('audio/done.m4a') };
+function sfx(n) { if (!S.sound) return; try { const a = SFX[n]; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }
 let esVoice = null;
 function pickVoice() { const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_]ES/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
@@ -196,7 +191,13 @@ const cleanSay = t => String(t).replace(/\([^)]*\)/g, '').replace(/_+/g, ' ').re
 const hash = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(16).padStart(8, '0'); };
 const AUD = new Audio(); AUD.preload = 'auto';
 let unlocked = false, sayTok = 0;
-document.addEventListener('pointerdown', () => { if (unlocked) return; unlocked = true; AUD.src = 'audio/silence.m4a'; AUD.play().catch(() => {}); }, true);
+function unlock() {
+  if (unlocked) return; unlocked = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!AUD.src) { AUD.src = 'audio/silence.m4a'; AUD.play().catch(() => {}); }
+  Object.values(SFX).forEach(a => { a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); });
+}
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
 function tts(text, slow) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
@@ -212,7 +213,7 @@ function say(text, slow) {
     AUD.pause();
     AUD.onerror = fallback;
     AUD.src = 'audio/' + hash(c.toLowerCase()) + '.mp3';
-    AUD.playbackRate = slow ? .65 : 1;
+    AUD.defaultPlaybackRate = AUD.playbackRate = slow ? .65 : 1;
     try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
     const p = AUD.play(); if (p) p.catch(err => { if (err && err.name !== 'AbortError') fallback(); });
   } catch (e) { fallback(); }
@@ -360,13 +361,13 @@ function renderQ() {
       if (!selL || !selR) return;
       const a = selL, b = selR; selL = selR = null;
       if (a.dataset.l === b.dataset.r) { a.classList.add('done'); b.classList.add('done'); a.classList.remove('sel'); b.classList.remove('sel'); say(a.dataset.l); if (!--left) { LS.locked = true; feedback(miss <= 1, miss ? `${miss} Fehlversuch${miss > 1 ? 'e' : ''}` : ''); } }
-      else { miss++; tone([300]); [a, b].forEach(x => { x.classList.remove('sel'); x.classList.add('no', 'shake'); setTimeout(() => x.classList.remove('no', 'shake'), 450); }); }
+      else { miss++; sfx('bad'); [a, b].forEach(x => { x.classList.remove('sel'); x.classList.add('no', 'shake'); setTimeout(() => x.classList.remove('no', 'shake'), 450); }); }
     };
     $$('[data-l]').forEach(b => b.onclick = () => { $$('[data-l]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); selL = b; tryPair(); });
     $$('[data-r]').forEach(b => b.onclick = () => { $$('[data-r]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); selR = b; tryPair(); });
     chk.textContent = 'Paare antippen';
   }
-  if (it.say) setTimeout(() => say(it.say), 350);
+  if (it.say) say(it.say);
 }
 // Akzent-Tasten: fügen das Zeichen ein, ohne dass das Feld den Fokus verliert (sonst schließt iOS die Tastatur)
 function accentKeys(el, after, allowed) {
@@ -430,12 +431,12 @@ function feedback(ok, note) {
   if (ok) {
     LS.done++; LS.combo++; if (firstTry) LS.firstOk++;
     if (LS.mode === 'mist') delete S.mist[it.key];
-    tone([660, 880]);
+    sfx('good');
   } else {
     LS.wrong++; LS.combo = 0; LS.tried.add(it.key);
     if (it.t !== 'match') { S.mist[it.key] = 1; if (!LS.errs.includes(it)) LS.errs.push(it); }
     if (LS.mode === 'probe') LS.done++; else LS.queue.push(it);
-    tone([300, 220]);
+    sfx('bad');
   }
   save();
   const sol = it.t === 'match' ? '' : it.q && it.q.includes('___') && it.t !== 'mc' ? fill(it.q, first(it.a)).replace(/\([^)]*\)/g, '') : first(it.a);
@@ -465,7 +466,7 @@ function result() {
   if (LS.mode === 'unit') S.crowns[LS.unit.id] = Math.min(3, (S.crowns[LS.unit.id] || 0) + 1);
   if (LS.mode === 'probe') S.probe = S.probe.concat(pct).slice(-20);
   save();
-  tone([523, 659, 784, 1047]);
+  sfx('done');
   const secs = Math.round((Date.now() - LS.t0) / 1000);
   const title = LS.mode === 'probe' ? (pct >= 90 ? '¡Excelente! Du bist bereit!' : pct >= 70 ? '¡Muy bien! Fast perfekt.' : pct >= 50 ? 'Bestanden – aber übe noch!' : 'Weiter üben – das schaffst du!') : (LS.wrong === 0 ? '¡Perfecto! Fehlerfrei!' : 'Lektion geschafft!');
   let h = `<div class="res"><div class="big">${LS.mode === 'probe' ? (pct >= 50 ? '🏆' : '💪') : LS.wrong === 0 ? '🌟' : '🎉'}</div><h1>${title}</h1>
