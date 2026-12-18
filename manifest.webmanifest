@@ -1,0 +1,9 @@
+{
+  "name": "¡Vamos! Spanisch A1",
+  "short_name": "Spanisch A1",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#FFF8F0",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spanisch A1">
+<meta name="theme-color" content="#FFF8F0">
+<title>¡Vamos! Spanisch A1</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F0;--paper:#fff;--ink:#3B2A24;--muted:#8A7468;--line:#F0DFD2;--soft:#FFF1E4;
+--pri:#E8553F;--pri2:#C43F2B;--sun:#F7B32B;--good:#2BB673;--good2:#1E9058;--goodbg:#DDF6E8;--bad:#E5484D;--bad2:#B8323A;--badbg:#FDE3E3;--blue:#3E8EDE;--bluebg:#E3F0FD;--lock:#E9DED4}
+@media (prefers-color-scheme:dark){:root{--bg:#1C1512;--paper:#2A201B;--ink:#F6EDE6;--muted:#B5A397;--line:#45362D;--soft:#33271F;--goodbg:#173A28;--badbg:#4A2120;--bluebg:#18304A;--lock:#45362D}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;
+ padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) 0 max(16px,env(safe-area-inset-left,0))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{max-width:600px;margin:0 auto;padding-bottom:40px}
+h1,h2,h3{margin:.4em 0}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;background:var(--good);color:#fff;border-bottom:4px solid var(--good2);font-size:16px}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn[disabled]{background:var(--lock);border-color:var(--lock);color:var(--muted);transform:none}
+.btn.alt{background:var(--paper);color:var(--blue);border:2px solid var(--line);border-bottom-width:4px}
+.btn.red{background:var(--bad);border-color:var(--bad2)}
+.btn+.btn{margin-top:10px}
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-weight:900;font-size:24px;color:var(--pri)}.brand small{display:block;font-size:13px;color:var(--muted);font-weight:800;margin-top:-4px}
+.stats{display:flex;gap:12px;align-items:center;font-weight:900}
+.stats button{font-size:20px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+.bar{height:14px;background:var(--lock);border-radius:99px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .4s}
+.goal{display:flex;flex-direction:column;gap:8px;font-weight:800}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tool{background:var(--paper);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px;font-weight:800;text-align:left;font-size:15px}
+.tool b{display:block;font-size:22px}
+.tool.wide{grid-column:1/-1}
+/* path */
+.sec{margin:22px 0 6px;border-radius:18px;padding:14px 16px;color:#fff;border-bottom:4px solid rgba(0,0,0,.18)}
+.sec h2{font-size:18px;margin:0}.sec p{margin:2px 0 0;font-size:14px;opacity:.95;font-weight:700}
+.path{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.nodew{display:flex;flex-direction:column;align-items:center;margin:8px 0;position:relative}
+.node{width:76px;height:70px;border-radius:50%;background:var(--c);border-bottom:7px solid rgba(0,0,0,.22);font-size:32px;display:flex;align-items:center;justify-content:center;position:relative}
+.node.todo{filter:saturate(.25) brightness(1.05);opacity:.75}
+.node.next{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.node:active{transform:translateY(3px);border-bottom-width:4px}
+.nlabel{font-weight:800;font-size:14px;margin-top:4px;text-align:center;max-width:180px}
+.crowns{font-size:12px;letter-spacing:1px;margin-top:1px}
+.start{position:absolute;top:-30px;background:var(--paper);border:2px solid var(--line);color:var(--pri);font-weight:900;font-size:12px;padding:3px 10px;border-radius:10px;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+/* overlay sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--paper);width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0))}
+.sheet h2{display:flex;gap:10px;align-items:center}
+/* theory */
+.theory{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:6px 16px 16px;margin:10px 0 90px}
+.theory table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+.theory th{background:var(--soft);text-align:left;padding:6px 8px;font-size:13px;color:var(--muted)}
+.theory td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.theory td.say{font-weight:800;cursor:pointer}
+.theory td.say::after{content:" 🔊";font-size:11px;opacity:.5}
+.theory i{color:var(--pri2);font-style:normal;font-weight:800;cursor:pointer}
+@media (prefers-color-scheme:dark){.theory i{color:#FF9A85}}
+.tip{background:var(--soft);border-left:5px solid var(--sun);border-radius:10px;padding:10px 12px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0)) calc(12px + env(safe-area-inset-bottom,0))}
+.bottombar>div{max-width:600px;margin:0 auto}
+.back{font-weight:900;color:var(--muted);font-size:15px;padding:12px 0}
+/* lesson */
+.ltop{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+.ltop .x{font-size:22px;color:var(--muted);font-weight:900}
+.combo{font-weight:900;color:var(--sun)}
+.qarea{padding:8px 0 200px}
+.ins{font-weight:900;font-size:21px;margin:8px 0 12px}
+.again{display:inline-block;background:var(--badbg);color:var(--bad);font-weight:900;font-size:13px;padding:2px 10px;border-radius:8px;margin-bottom:4px}
+.q{font-size:20px;font-weight:700;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:12px}
+.q.big{font-size:56px;text-align:center;padding:6px}
+.q .qs{float:right;font-size:18px;opacity:.7}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--muted);margin:0 4px}
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--paper);margin:9px 0;font-weight:700;font-size:17px}
+.opt .k{display:inline-block;width:24px;height:24px;line-height:20px;text-align:center;border:2px solid var(--line);border-radius:7px;font-size:12px;color:var(--muted);margin-right:10px}
+.opt.sel{border-color:var(--blue);background:var(--bluebg)}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts2 .opt{text-align:center;margin:0}
+.listen{display:flex;gap:12px;margin:6px 0 16px}
+.spk{background:var(--blue);color:#fff;border-radius:18px;border-bottom:4px solid #2B6DB0;font-size:34px;width:92px;height:80px}
+.spk.slow{width:64px;font-size:26px;background:var(--paper);border:2px solid var(--line);border-bottom-width:4px}
+.spk:active{transform:translateY(2px)}
+textarea,input.inp{width:100%;font:inherit;font-size:19px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);outline:none}
+textarea:focus,input.inp:focus{border-color:var(--blue)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.keys button{min-width:42px;padding:8px;border-radius:10px;border:2px solid var(--line);border-bottom-width:4px;background:var(--paper);font-weight:800}
+.line{min-height:62px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tok{padding:9px 13px;border:2px solid var(--line);border-bottom-width:4px;border-radius:13px;background:var(--paper);font-weight:700}
+.tok.used{visibility:hidden}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .opt{margin:0;text-align:center;min-height:56px;font-size:16px}
+.match .opt.done{opacity:.35;border-color:var(--good);pointer-events:none}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:14px max(16px,env(safe-area-inset-left,0)) calc(14px + env(safe-area-inset-bottom,0))}
+.foot>div{max-width:600px;margin:0 auto}
+.foot.ok{background:var(--goodbg);border-color:transparent}
+.foot.no{background:var(--badbg);border-color:transparent}
+.fb{margin-bottom:12px;display:none}
+.foot.ok .fb,.foot.no .fb{display:block}
+.fb h3{margin:0 0 4px;font-size:21px}
+.foot.ok h3{color:var(--good2)}.foot.no h3{color:var(--bad)}
+@media (prefers-color-scheme:dark){.foot.ok h3{color:#5BD99A}}
+.fb .sol{font-weight:800;font-size:18px}
+.fb .ex{font-size:15px;margin-top:4px;opacity:.9}
+.foot.no .btn{background:var(--bad);border-color:var(--bad2)}
+.map{display:grid;grid-template-columns:1fr 54px 1fr;gap:4px;margin:0 0 12px;font-weight:800;font-size:15px}
+.map div{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.map .st{background:var(--lock);border:0;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center}
+.qarea table{border-collapse:collapse;margin:0 0 12px;background:var(--paper)}
+.qarea th,.qarea td{border:2px solid var(--line);padding:6px 12px;text-align:left}
+/* result */
+.res{text-align:center;padding:30px 0 120px}
+.res .big{font-size:72px}
+.kpis{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.kpi{border:2px solid var(--sun);border-radius:16px;min-width:100px;overflow:hidden}
+.kpi b{display:block;background:var(--sun);color:#fff;font-size:13px;padding:3px}
+.kpi span{display:block;font-size:24px;font-weight:900;padding:8px}
+.errs{text-align:left}
+.errs .card{font-size:15px}
+.errs .card b{color:var(--good2)}
+/* essay */
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{padding:4px 0;font-weight:700}
+.checks li.ok{color:var(--good2)}
+@media (prefers-color-scheme:dark){.checks li.ok{color:#5BD99A}.errs .card b{color:#5BD99A}}
+.wc{display:flex;gap:10px;margin:10px 0}.wc .kpi{flex:1}
+.muted{color:var(--muted)}
+.list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-bottom:2px solid var(--line);font-weight:800}
+.list button span{font-size:26px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const first = a => a.split('|')[0];
+const fill = (q, a) => { const parts = a.split(' … '); let i = 0; return q.replace(/___/g, () => parts[Math.min(i++, parts.length - 1)]); };
+const stripAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[¿¡?!.,;:"«»“”]/g, ' ').replace(/\s+/g, ' ').trim();
+const isDigits = s => /^[\d.:\s]+$/.test(s);
+const SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+
+// ── Items vorbereiten
+const ITEM = {};
+UNITS.forEach(u => u.ex.forEach((it, i) => { it.key = u.id + ':' + i; it.unit = u.id; ITEM[it.key] = it; }));
+
+// ── Speicher
+const KEY = 'vamosA1';
+const DEF = { xp: 0, streak: 0, last: '', crowns: {}, seen: {}, mist: {}, day: '', dayxp: 0, essay: '', sound: 1, probe: [] };
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = { ...DEF }; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const dstr = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+const today = () => dstr(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dstr(d); };
+const streakNow = () => (S.last === today() || S.last === yesterday()) ? S.streak : 0;
+function resetDay() { if (S.day !== today()) { S.day = today(); S.dayxp = 0; } }
+
+// ── Ton & Sprache
+let ac;
+function tone(fs) {
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .09; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.16, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .25); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .3); });
+  } catch (e) {}
+}
+let esVoice = null;
+function pickVoice() { const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_]ES/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, slow) {
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\([^)]*\)/g, '').replace(/_+/g, ' '));
+  u.lang = 'es-ES'; if (esVoice) u.voice = esVoice; u.rate = slow ? .6 : .9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-say]'); if (s) { say(s.dataset.say, !!s.dataset.slow); return; }
+  const t = e.target.closest('.theory td.say, .theory i'); if (t) say(t.textContent);
+});
+
+// ── Startseite
+function home() {
+  resetDay(); window.scrollTo(0, 0);
+  const goal = 30, nextU = UNITS.find(u => !(S.crowns[u.id] > 0));
+  const nm = Object.keys(S.mist).filter(k => ITEM[k]).length;
+  const best = S.probe.length ? Math.max(...S.probe) : null;
+  let h = `<header class="top"><div class="brand">¡Vamos!<small>Spanisch A1 · Klausur-Training</small></div>
+  <div class="stats"><span title="Tage in Folge">🔥 ${streakNow()}</span><span title="XP">⭐ ${S.xp}</span><button id="snd" title="Ton">${S.sound ? '🔊' : '🔇'}</button></div></header>
+  <div class="card goal"><div>🎯 Tagesziel: ${Math.min(S.dayxp, goal)} / ${goal} XP ${S.dayxp >= goal ? '✅' : ''}</div><div class="bar"><i style="width:${Math.min(100, S.dayxp / goal * 100)}%"></i></div></div>
+  <div class="tools">
+   <button class="tool" id="t-mist"><b>💥 ${nm}</b>Fehler üben</button>
+   <button class="tool" id="t-book"><b>📖</b>Alle Theorie</button>
+   <button class="tool" id="t-essay"><b>📝</b>Aufsatz-Trainer</button>
+   <button class="tool" id="t-probe"><b>🏆</b>Probeklausur${best != null ? ` · best ${best} %` : ''}</button>
+  </div>`;
+  const offs = [0, 50, 75, 50, 0, -50, -75, -50];
+  let k = 0;
+  for (const sec of SECTIONS) {
+    h += `<div class="sec" style="background:${sec.color}"><h2>${sec.title}</h2><p>${sec.sub}</p></div><div class="path">`;
+    for (const u of UNITS.filter(u => u.sec === sec.id)) {
+      const c = S.crowns[u.id] || 0;
+      h += `<div class="nodew" style="transform:translateX(${offs[k++ % offs.length]}px)">
+        ${u === nextU ? '<span class="start">START</span>' : ''}
+        <button class="node ${c ? '' : 'todo'} ${u === nextU ? 'next' : ''}" style="--c:${sec.color}" data-u="${u.id}">${u.icon}</button>
+        <div class="nlabel">${u.title}</div><div class="crowns">${'👑'.repeat(c)}${'<span style="opacity:.25">👑</span>'.repeat(3 - c)}</div></div>`;
+    }
+    h += `</div>`;
+  }
+  h += `<div class="sec" style="background:#3B2A24"><h2>🏆 Finale: Probeklausur</h2><p>Eine Aufgabe aus jeder Lektion – ohne zweite Chance, wie in der echten Prüfung.</p></div>
+  <button class="btn" id="t-probe2" style="margin-top:10px">Probeklausur starten</button>
+  <p class="muted" style="text-align:center;font-size:13px;margin-top:24px">Fortschritt wird nur auf diesem Gerät gespeichert.<br><button id="reset" class="muted" style="text-decoration:underline;font-size:13px">Fortschritt zurücksetzen</button></p>`;
+  app.innerHTML = h;
+  $$('.node').forEach(b => b.onclick = () => sheet(UNITS.find(u => u.id === b.dataset.u)));
+  $('#snd').onclick = () => { S.sound = S.sound ? 0 : 1; save(); home(); };
+  $('#t-mist').onclick = () => nm ? startLesson('mist') : toast('Noch keine Fehler gesammelt – super! 🎉');
+  $('#t-book').onclick = book;
+  $('#t-essay').onclick = essay;
+  $('#t-probe').onclick = $('#t-probe2').onclick = () => startLesson('probe');
+  $('#reset').onclick = () => { if (confirm('Wirklich den ganzen Fortschritt löschen?')) { S = { ...DEF, crowns: {}, seen: {}, mist: {}, probe: [] }; save(); home(); } };
+}
+function toast(msg) {
+  const d = document.createElement('div'); d.className = 'ov'; d.innerHTML = `<div class="sheet"><h3>${msg}</h3><button class="btn">OK</button></div>`;
+  document.body.appendChild(d); d.querySelector('.btn').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
+}
+function sheet(u) {
+  const c = S.crowns[u.id] || 0, sec = SEC[u.sec];
+  const d = document.createElement('div'); d.className = 'ov';
+  d.innerHTML = `<div class="sheet"><div class="muted" style="font-weight:800;font-size:14px">${sec.title}</div>
+   <h2><span style="font-size:36px">${u.icon}</span>${u.title}</h2>
+   <p class="muted">${u.ex.length} Aufgaben · Stufe ${c} von 3 ${'👑'.repeat(c)}</p>
+   <button class="btn" id="go">${c >= 3 ? 'Nochmal üben' : S.seen[u.id] ? 'Lektion starten' : 'Theorie lesen & starten'}</button>
+   <button class="btn alt" id="th">📖 Theorie</button></div>`;
+  document.body.appendChild(d);
+  d.onclick = e => { if (e.target === d) d.remove(); };
+  d.querySelector('#go').onclick = () => { d.remove(); S.seen[u.id] ? startLesson('unit', u) : theory(u, true); };
+  d.querySelector('#th').onclick = () => { d.remove(); theory(u, false); };
+}
+function theory(u, thenStart) {
+  window.scrollTo(0, 0);
+  app.innerHTML = `<button class="back" id="bk">← Zurück</button><h1>${u.icon} ${u.title}</h1>
+   <p class="muted" style="margin-top:0;font-size:14px">Tipp: Tippe auf ein spanisches Wort, um es zu hören.</p>
+   <div class="theory">${u.theory}</div>
+   <div class="bottombar"><div><button class="btn" id="go">Lektion starten</button></div></div>`;
+  $('#bk').onclick = home;
+  $('#go').onclick = () => { S.seen[u.id] = 1; save(); startLesson('unit', u); };
+}
+function book() {
+  window.scrollTo(0, 0);
+  app.innerHTML = `<button class="back" id="bk">← Zurück</button><h1>📖 Alle Theorie</h1><div class="card list">${UNITS.map(u => `<button data-u="${u.id}"><span>${u.icon}</span>${u.title}</button>`).join('')}</div>`;
+  $('#bk').onclick = home;
+  $$('.list button').forEach(b => b.onclick = () => theory(UNITS.find(u => u.id === b.dataset.u)));
+}
+
+// ── Lektion
+let LS = null;
+function startLesson(mode, unit) {
+  let picked = [];
+  if (mode === 'probe') {
+    picked = shuffle(UNITS.map(u => shuffle(u.ex.filter(it => it.t !== 'match'))[0]));
+  } else {
+    const pool = mode === 'mist' ? Object.keys(S.mist).map(k => ITEM[k]).filter(Boolean) : unit.ex;
+    const n = mode === 'mist' ? 12 : 10; let m = 0;
+    for (const it of shuffle(pool)) { if (picked.length >= n) break; if (it.t === 'match') { if (m >= 2) continue; m++; } picked.push(it); }
+  }
+  LS = { mode, unit, queue: picked.slice(), total: picked.length, done: 0, firstOk: 0, wrong: 0, combo: 0, errs: [], tried: new Set(), t0: Date.now() };
+  nextQ();
+}
+function nextQ() {
+  if (!LS.queue.length) return result();
+  LS.cur = LS.queue.shift(); LS.answer = null; LS.locked = false;
+  renderQ();
+}
+function renderQ() {
+  window.scrollTo(0, 0);
+  const it = LS.cur;
+  let h = `<div class="ltop"><button class="x" id="quit">✕</button><div class="bar"><i style="width:${LS.done / LS.total * 100}%"></i></div>${LS.combo >= 2 ? `<span class="combo">🔥${LS.combo}</span>` : ''}</div><div class="qarea">`;
+  if (LS.tried.has(it.key)) h += `<div class="again">↻ Fehler von vorhin</div>`;
+  h += `<div class="ins">${esc(it.ins)}</div>`;
+  if (it.img) h += it.img;
+  if (it.say) h += `<div class="listen"><button class="spk" data-say="${esc(it.say)}">🔊</button><button class="spk slow" data-say="${esc(it.say)}" data-slow="1">🐢</button></div>`;
+  if (it.q && it.t !== 'match') {
+    const emoji = !/[a-zA-Z0-9]/.test(it.q);
+    h += `<div class="q ${emoji ? 'big' : ''}">${esc(it.q).replace(/___/g, '<span class="blank"></span>')}</div>`;
+  }
+  if (it.t === 'mc') {
+    const opts = it.keep || it.opts.length === 2 ? it.opts : shuffle(it.opts);
+    h += `<div class="${opts.length === 2 ? 'opts2' : ''}">${opts.map((o, i) => `<button class="opt" data-v="${esc(o)}"><span class="k">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
+  } else if (it.t === 'type') {
+    h += `<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isDigits(first(it.a)) ? 'Ziffern…' : 'Auf Spanisch schreiben…'}" ${isDigits(first(it.a)) ? 'inputmode="decimal"' : ''}>
+      ${isDigits(first(it.a)) ? '' : `<div class="keys">${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map(c => `<button data-k="${c}">${c}</button>`).join('')}</div>`}`;
+  } else if (it.t === 'build') {
+    const toks = first(it.a).replace(/[¿?¡!.,]/g, '').split(/\s+/).concat(it.d);
+    LS.bank = shuffle(toks).map((w, i) => ({ w, i })); LS.line = [];
+    h += `<div class="line" id="line"></div><div class="bank" id="bank"></div>`;
+  } else if (it.t === 'match') {
+    h += `<div class="match"><div class="col">${shuffle(it.pairs).map(p => `<button class="opt" data-l="${esc(p[0])}">${esc(p[0])}</button>`).join('')}</div>
+      <div class="col">${shuffle(it.pairs).map(p => `<button class="opt" data-r="${esc(p[0])}">${esc(p[1])}</button>`).join('')}</div></div>`;
+  }
+  h += `</div><div class="foot" id="foot"><div><div class="fb" id="fb"></div><button class="btn" id="chk" disabled>Prüfen</button></div></div>`;
+  app.innerHTML = h;
+  $('#quit').onclick = () => { if (confirm('Lektion abbrechen? Der Fortschritt dieser Lektion geht verloren.')) home(); };
+  const chk = $('#chk');
+  chk.onclick = () => LS.locked ? nextQ() : check();
+  if (it.t === 'mc') {
+    $$('.opt').forEach(b => b.onclick = () => { if (LS.locked) return; $$('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); LS.answer = b.dataset.v; chk.disabled = false; });
+  } else if (it.t === 'type') {
+    const inp = $('#inp');
+    inp.oninput = () => { LS.answer = inp.value; chk.disabled = !inp.value.trim(); };
+    $$('.keys button').forEach(b => b.onclick = () => { if (LS.locked) return; const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s; inp.value = inp.value.slice(0, s) + b.dataset.k + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1); inp.oninput(); });
+    setTimeout(() => inp.focus(), 50);
+  } else if (it.t === 'build') {
+    drawBuild();
+  } else if (it.t === 'match') {
+    let selL = null, selR = null, left = it.pairs.length, miss = 0;
+    const tryPair = () => {
+      if (!selL || !selR) return;
+      const a = selL, b = selR; selL = selR = null;
+      if (a.dataset.l === b.dataset.r) { a.classList.add('done'); b.classList.add('done'); a.classList.remove('sel'); b.classList.remove('sel'); say(a.dataset.l); if (!--left) { LS.locked = true; feedback(miss <= 1, miss ? `${miss} Fehlversuch${miss > 1 ? 'e' : ''}` : ''); } }
+      else { miss++; tone([300]); [a, b].forEach(x => { x.classList.remove('sel'); x.classList.add('no', 'shake'); setTimeout(() => x.classList.remove('no', 'shake'), 450); }); }
+    };
+    $$('[data-l]').forEach(b => b.onclick = () => { $$('[data-l]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); selL = b; tryPair(); });
+    $$('[data-r]').forEach(b => b.onclick = () => { $$('[data-r]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); selR = b; tryPair(); });
+    chk.textContent = 'Paare antippen';
+  }
+  if (it.say) setTimeout(() => say(it.say), 350);
+}
+function drawBuild() {
+  const line = $('#line'), bank = $('#bank'), used = new Set(LS.line.map(t => t.i));
+  line.innerHTML = LS.line.map(t => `<button class="tok" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+  bank.innerHTML = LS.bank.map(t => `<button class="tok ${used.has(t.i) ? 'used' : ''}" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+  line.querySelectorAll('.tok').forEach(b => b.onclick = () => { if (LS.locked) return; LS.line = LS.line.filter(t => t.i != b.dataset.i); drawBuild(); });
+  bank.querySelectorAll('.tok:not(.used)').forEach(b => b.onclick = () => { if (LS.locked) return; LS.line.push(LS.bank.find(t => t.i == b.dataset.i)); drawBuild(); });
+  LS.answer = LS.line.map(t => t.w).join(' ');
+  $('#chk').disabled = !LS.line.length;
+}
+function checkText(input, it) {
+  const alts = it.a.split('|');
+  if (isDigits(alts[0])) { const d = input.replace(/\D/g, ''); return { ok: alts.some(a => a.replace(/\D/g, '') === d) }; }
+  const cands = [];
+  alts.forEach(a => { cands.push(a); if (it.q && it.q.includes('___')) cands.push(fill(it.q, a)); });
+  const ni = norm(input);
+  for (const c of cands) if (norm(c) === ni) return { ok: true };
+  for (const c of cands) if (stripAcc(norm(c)) === stripAcc(ni)) return { ok: true, note: `Achte auf Akzente / ñ: <b>${esc(norm(c))}</b>` };
+  const noart = s => s.replace(/^(el|la|los|las|un|una|unos|unas) /, '');
+  for (const c of cands) if (noart(stripAcc(ni)) && noart(stripAcc(norm(c))) === noart(stripAcc(ni))) return { ok: true, note: `Mit Artikel: <b>${esc(first(it.a))}</b>` };
+  return { ok: false };
+}
+function check() {
+  const it = LS.cur; if (LS.answer == null) return;
+  LS.locked = true;
+  let r;
+  if (it.t === 'mc') {
+    r = { ok: LS.answer === it.a };
+    $$('.opt').forEach(b => { if (b.dataset.v === it.a) b.classList.add('ok'); else if (b.classList.contains('sel')) b.classList.add('no'); });
+  } else if (it.t === 'type') { r = checkText(LS.answer, it); $('#inp').readOnly = true; }
+  else if (it.t === 'build') r = { ok: it.a.split('|').some(a => norm(a) === norm(LS.answer)) };
+  feedback(r.ok, r.note);
+}
+function spoken(it) {
+  if (it.say) return null;
+  const a = first(it.a || '');
+  if (it.t === 'build') return a;
+  if (it.q && it.q.includes('___')) return fill(it.q, a);
+  if (it.t === 'type') return isDigits(a) ? (isDigits(it.q) ? null : it.q) : a;
+  if (/Spanisch/.test(it.ins)) return a;
+  return null;
+}
+function feedback(ok, note) {
+  const it = LS.cur, foot = $('#foot'), fb = $('#fb'), chk = $('#chk');
+  const firstTry = !LS.tried.has(it.key);
+  if (ok) {
+    LS.done++; LS.combo++; if (firstTry) LS.firstOk++;
+    if (LS.mode === 'mist') delete S.mist[it.key];
+    tone([660, 880]);
+  } else {
+    LS.wrong++; LS.combo = 0; LS.tried.add(it.key);
+    if (it.t !== 'match') { S.mist[it.key] = 1; if (!LS.errs.includes(it)) LS.errs.push(it); }
+    if (LS.mode === 'probe') LS.done++; else LS.queue.push(it);
+    tone([300, 220]);
+  }
+  save();
+  const sol = it.t === 'match' ? '' : it.q && it.q.includes('___') && it.t !== 'mc' ? fill(it.q, first(it.a)).replace(/\([^)]*\)/g, '') : first(it.a);
+  const praise = ['Richtig!', 'Super!', '¡Muy bien!', '¡Perfecto!', '¡Genial!', 'Klasse!'][Math.random() * 6 | 0];
+  let h = ok ? `<h3>${praise} ${LS.combo >= 3 && LS.combo % 1 === 0 ? `🔥 ${LS.combo} in Folge` : '🎉'}</h3>${note ? `<div class="ex">${note}</div>` : ''}`
+             : `<h3>${LS.mode === 'probe' ? 'Leider falsch' : 'Leider falsch – kommt gleich nochmal'}</h3><div>Richtige Lösung:</div><div class="sol">${esc(sol)}</div>`;
+  if (it.ex) h += `<div class="ex">💡 ${esc(it.ex)}</div>`;
+  if (it.say) h += `<div class="ex">🎧 Gehört: <i>${esc(it.say)}</i> <button data-say="${esc(it.say)}">🔊</button></div>`;
+  fb.innerHTML = h;
+  foot.classList.add(ok ? 'ok' : 'no');
+  chk.disabled = false; chk.textContent = 'Weiter';
+  const sp = spoken(it); if (sp) setTimeout(() => say(sp), 250);
+  chk.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {
+  if (!LS || !$('#chk')) return;
+  if (e.key === 'Enter') { const c = $('#chk'); if (!c.disabled) { e.preventDefault(); c.click(); } return; }
+  if (LS.cur && LS.cur.t === 'mc' && !LS.locked && /^[1-4]$/.test(e.key) && document.activeElement.tagName !== 'INPUT') { const b = $$('.opt')[+e.key - 1]; if (b) b.click(); }
+});
+function result() {
+  window.scrollTo(0, 0);
+  const pct = Math.round(LS.firstOk / LS.total * 100);
+  const xp = LS.mode === 'probe' ? LS.firstOk * 2 : 10 + LS.firstOk + (LS.wrong === 0 ? 5 : 0);
+  resetDay();
+  S.xp += xp; S.dayxp += xp;
+  if (S.last !== today()) { S.streak = S.last === yesterday() ? S.streak + 1 : 1; S.last = today(); }
+  if (LS.mode === 'unit') S.crowns[LS.unit.id] = Math.min(3, (S.crowns[LS.unit.id] || 0) + 1);
+  if (LS.mode === 'probe') S.probe = S.probe.concat(pct).slice(-20);
+  save();
+  tone([523, 659, 784, 1047]);
+  const secs = Math.round((Date.now() - LS.t0) / 1000);
+  const title = LS.mode === 'probe' ? (pct >= 90 ? '¡Excelente! Du bist bereit!' : pct >= 70 ? '¡Muy bien! Fast perfekt.' : pct >= 50 ? 'Bestanden – aber übe noch!' : 'Weiter üben – das schaffst du!') : (LS.wrong === 0 ? '¡Perfecto! Fehlerfrei!' : 'Lektion geschafft!');
+  let h = `<div class="res"><div class="big">${LS.mode === 'probe' ? (pct >= 50 ? '🏆' : '💪') : LS.wrong === 0 ? '🌟' : '🎉'}</div><h1>${title}</h1>
+   ${LS.mode === 'unit' ? `<p class="muted">${LS.unit.icon} ${LS.unit.title} · Stufe ${S.crowns[LS.unit.id]} von 3 ${'👑'.repeat(S.crowns[LS.unit.id])}</p>` : ''}
+   <div class="kpis"><div class="kpi"><b>XP</b><span>+${xp}</span></div><div class="kpi"><b>${LS.mode === 'probe' ? 'ERGEBNIS' : 'GENAU'}</b><span>${pct} %</span></div><div class="kpi"><b>ZEIT</b><span>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span></div></div>`;
+  if (LS.errs.length) {
+    h += `<div class="errs"><h3>Das solltest du nochmal ansehen:</h3>${LS.errs.map(it => {
+      const u = UNITS.find(x => x.id === it.unit);
+      const sol = it.q && it.q.includes('___') && it.t !== 'mc' ? fill(it.q, first(it.a)).replace(/\([^)]*\)/g, '').trim() : first(it.a);
+      return `<div class="card"><div class="muted" style="font-size:13px">${u.icon} ${u.title}</div>${it.q ? esc(it.q) + '<br>' : it.say ? '🎧 ' + esc(it.say) + '<br>' : ''}✅ <b>${esc(sol)}</b>${it.ex ? `<div class="muted">💡 ${esc(it.ex)}</div>` : ''}</div>`;
+    }).join('')}<p class="muted">Diese Aufgaben findest du auch unter „💥 Fehler üben“.</p></div>`;
+  }
+  h += `</div><div class="bottombar"><div><button class="btn" id="go">Weiter</button></div></div>`;
+  app.innerHTML = h;
+  LS = null;
+  $('#go').onclick = home;
+}
+
+// ── Aufsatz-Trainer
+const IGN = new Set(['y', 'o', 'un', 'una']);
+const BAUS = [
+  ['1 Name und Alter', t => /me llamo/.test(t) && /tengo \S+ (\S+ )?años/.test(t)],
+  ['2 Wohnort', t => /vivo en/.test(t)],
+  ['3 Studium oder Arbeit', t => /\b(estudio|trabajo)\b/.test(t)],
+  ['4 Person mit zwei Adjektiven', t => /\b(es|son) (muy |bastante )?\S+ y (muy |bastante )?\S+/.test(t)],
+  ['5 Alltag (z. B. me levanto …)', t => /\bme (levanto|acuesto|ducho|visto)\b|desayuno|\bvoy a la\b/.test(t)],
+  ['6 Familie und Vorlieben (mi familia, me gusta)', t => /mi familia|mis padres|mi madre|mi padre|hermano|hermana/.test(t) && /me gusta/.test(t)],
+  ['7 Urlaub: Präsens + Perfekt', t => /vacaciones/.test(t) && /\b(he|has|ha|hemos|habéis|han) \S+(ado|ido|cho|sto|to|rto)\b/.test(t)],
+  ['8 Pläne mit ir a', t => /\b(voy|vas|va|vamos|vais|van) a \S+(ar|er|ir)\b/.test(t)],
+];
+const SAMPLE = 'Me llamo Lucía y tengo veintidós años. Vivo en Hamburgo con mi hermana. Estudio Biología en la universidad y trabajo los sábados en una cafetería. Soy simpática y bastante deportista. Normalmente me levanto a las siete y voy a la universidad en bicicleta. Por la noche cocino y escucho música. Mi familia es grande: tengo dos hermanos y muchos primos. Me gusta bailar, correr y viajar. En vacaciones nado en el mar y visito ciudades. Este verano he viajado a Portugal con mis amigas. Hemos comido pescado, hemos visto playas preciosas y he hablado mucho español. El próximo verano voy a ir a Argentina. Voy a conocer Buenos Aires, voy a visitar a una amiga y voy a probar la carne argentina.';
+function essay() {
+  window.scrollTo(0, 0);
+  app.innerHTML = `<button class="back" id="bk">← Zurück</button><h1>📝 Aufsatz-Trainer</h1>
+   <p class="muted" style="margin-top:0">Schreibe 100–120 Wörter über dich, deinen Alltag und deinen Urlaub. Die App zählt und prüft die acht Bausteine.</p>
+   <textarea id="ta" rows="10" placeholder="Me llamo … y tengo … años. Vivo en …">${esc(S.essay)}</textarea>
+   <div class="keys">${['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'].map(c => `<button data-k="${c}">${c}</button>`).join('')}</div>
+   <div class="wc"><div class="kpi"><b>WÖRTER</b><span id="w1">0</span></div><div class="kpi"><b>VERSCHIEDENE*</b><span id="w2">0</span></div></div>
+   <p class="muted" style="font-size:13px">* ohne y, o, un, una und ohne Wiederholungen (so wie in deiner Aufnahme verstanden – frag deine Dozentin, ob das genau so gilt).</p>
+   <div class="card"><h3>Bausteine</h3><ul class="checks" id="ck"></ul><div class="muted" style="font-size:13px">Die Erkennung ist automatisch und nur grob – sie prüft keine Grammatik.</div></div>
+   <button class="btn alt" id="smp">Beispieltext ansehen</button><div id="smpt"></div>`;
+  const ta = $('#ta');
+  const upd = () => {
+    S.essay = ta.value; save();
+    const words = ta.value.toLowerCase().match(/[a-záéíóúñü]+/g) || [];
+    const uniq = new Set(words.filter(w => !IGN.has(w)));
+    $('#w1').textContent = words.length;
+    $('#w2').textContent = uniq.size;
+    $('#w2').style.color = uniq.size >= 100 ? 'var(--good)' : '';
+    const t = ' ' + ta.value.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    const perf = (t.match(/\b(he|has|ha|hemos|habéis|han) [a-záéíóúñ]+(ado|ido|cho|sto|to|rto)\b/g) || []).length;
+    const fut = (t.match(/\b(voy|vas|va|vamos|vais|van) a [a-záéíóúñ]+(ar|er|ir)\b/g) || []).length;
+    $('#ck').innerHTML = BAUS.map(([n, f]) => { const ok = f(t); return `<li class="${ok ? 'ok' : ''}">${ok ? '✅' : '⚪'} ${n}</li>`; }).join('') +
+      `<li class="${perf >= 2 ? 'ok' : ''}">${perf >= 2 ? '✅' : '⚪'} Perfekt mindestens 2× (${perf})</li><li class="${fut >= 2 ? 'ok' : ''}">${fut >= 2 ? '✅' : '⚪'} ir a mindestens 2× (${fut})</li><li class="${uniq.size >= 100 ? 'ok' : ''}">${uniq.size >= 100 ? '✅' : '⚪'} mindestens 100 verschiedene Wörter</li>`;
+  };
+  ta.oninput = upd; upd();
+  $$('.keys button').forEach(b => b.onclick = () => { const s = ta.selectionStart, e = ta.selectionEnd; ta.value = ta.value.slice(0, s) + b.dataset.k + ta.value.slice(e); ta.focus(); ta.setSelectionRange(s + 1, s + 1); upd(); });
+  $('#bk').onclick = home;
+  $('#smp').onclick = () => { $('#smpt').innerHTML = `<div class="card theory" style="margin-bottom:20px"><p>${SAMPLE}</p><button class="btn alt" data-say="${esc(SAMPLE)}">🔊 Vorlesen</button></div>`; };
+}
+
+home();
+</script>
+</body>
+</html>
