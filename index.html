@@ -330,7 +330,7 @@ function renderQ() {
     const opts = it.keep || it.opts.length === 2 ? it.opts : shuffle(it.opts);
     h += `<div class="${opts.length === 2 ? 'opts2' : ''}">${opts.map((o, i) => `<button class="opt" data-v="${esc(o)}"><span class="k">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   } else if (it.t === 'type') {
-    h += `<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isDigits(first(it.a)) ? 'Ziffern…' : 'Auf Spanisch schreiben…'}" ${isDigits(first(it.a)) ? 'inputmode="decimal"' : ''}>
+    h += `<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isDigits(first(it.a)) ? '👆 Hier tippen: Ziffern…' : '👆 Hier tippen und schreiben…'}" ${isDigits(first(it.a)) ? 'inputmode="decimal"' : ''}>
       ${isDigits(first(it.a)) ? '' : `<div class="keys">${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map(c => `<button data-k="${c}">${c}</button>`).join('')}</div>`}`;
   } else if (it.t === 'build') {
     const toks = first(it.a).replace(/[¿?¡!.,]/g, '').split(/\s+/).concat(it.d);
@@ -350,8 +350,8 @@ function renderQ() {
   } else if (it.t === 'type') {
     const inp = $('#inp');
     inp.oninput = () => { LS.answer = inp.value; chk.disabled = !inp.value.trim(); };
-    $$('.keys button').forEach(b => b.onclick = () => { if (LS.locked) return; const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s; inp.value = inp.value.slice(0, s) + b.dataset.k + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1); inp.oninput(); });
-    setTimeout(() => inp.focus(), 50);
+    accentKeys(inp, () => { if (!LS.locked) inp.oninput(); }, () => !LS.locked);
+    try { inp.focus({ preventScroll: true }); } catch (e) {} // sofort (im Tipp) – nur so öffnet iOS die Tastatur
   } else if (it.t === 'build') {
     drawBuild();
   } else if (it.t === 'match') {
@@ -367,6 +367,21 @@ function renderQ() {
     chk.textContent = 'Paare antippen';
   }
   if (it.say) setTimeout(() => say(it.say), 350);
+}
+// Akzent-Tasten: fügen das Zeichen ein, ohne dass das Feld den Fokus verliert (sonst schließt iOS die Tastatur)
+function accentKeys(el, after, allowed) {
+  $$('.keys button').forEach(b => {
+    const ins = () => {
+      if (!allowed()) return;
+      const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+      el.value = el.value.slice(0, s) + b.dataset.k + el.value.slice(e);
+      el.focus(); try { el.setSelectionRange(s + 1, s + 1); } catch (x) {}
+      after();
+    };
+    b.addEventListener('touchend', e => { e.preventDefault(); ins(); });
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', ins);
+  });
 }
 function drawBuild() {
   const line = $('#line'), bank = $('#bank'), used = new Set(LS.line.map(t => t.i));
@@ -506,7 +521,7 @@ function essay() {
       `<li class="${perf >= 2 ? 'ok' : ''}">${perf >= 2 ? '✅' : '⚪'} Perfekt mindestens 2× (${perf})</li><li class="${fut >= 2 ? 'ok' : ''}">${fut >= 2 ? '✅' : '⚪'} ir a mindestens 2× (${fut})</li><li class="${uniq.size >= 100 ? 'ok' : ''}">${uniq.size >= 100 ? '✅' : '⚪'} mindestens 100 verschiedene Wörter</li>`;
   };
   ta.oninput = upd; upd();
-  $$('.keys button').forEach(b => b.onclick = () => { const s = ta.selectionStart, e = ta.selectionEnd; ta.value = ta.value.slice(0, s) + b.dataset.k + ta.value.slice(e); ta.focus(); ta.setSelectionRange(s + 1, s + 1); upd(); });
+  accentKeys(ta, upd, () => true);
   $('#bk').onclick = home;
   $('#smp').onclick = () => { $('#smpt').innerHTML = `<div class="card theory" style="margin-bottom:20px"><p>${SAMPLE}</p><button class="btn alt" data-say="${esc(SAMPLE)}">🔊 Vorlesen</button></div>`; };
 }
