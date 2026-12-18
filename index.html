@@ -96,6 +96,15 @@ h1,h2,h3{margin:.4em 0}
 .spk:active{transform:translateY(2px)}
 textarea,input.inp{width:100%;font:inherit;font-size:19px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);outline:none}
 textarea:focus,input.inp:focus{border-color:var(--blue)}
+.kb{display:flex;flex-direction:column;gap:7px;margin-top:14px;-webkit-user-select:none;user-select:none}
+.kb .row{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:46px;height:48px;padding:0;border-radius:10px;background:var(--paper);border:2px solid var(--line);border-bottom-width:4px;font-weight:800;font-size:19px;-webkit-user-select:none;user-select:none}
+.kb .acc button{background:var(--soft);color:var(--pri2)}
+@media (prefers-color-scheme:dark){.kb .acc button{color:#FF9A85}}
+.kb button.sp{max-width:none;flex:6;font-size:14px;color:var(--muted)}
+.kb button.bs{max-width:70px;flex:1.6}
+.kb.num button{max-width:96px;height:52px;font-size:22px}
+.kb button:active{transform:translateY(2px);border-bottom-width:2px;background:var(--bluebg)}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .keys button{min-width:42px;padding:8px;border-radius:10px;border:2px solid var(--line);border-bottom-width:4px;background:var(--paper);font-weight:800}
 .line{min-height:62px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:18px}
@@ -331,8 +340,8 @@ function renderQ() {
     const opts = it.keep || it.opts.length === 2 ? it.opts : shuffle(it.opts);
     h += `<div class="${opts.length === 2 ? 'opts2' : ''}">${opts.map((o, i) => `<button class="opt" data-v="${esc(o)}"><span class="k">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   } else if (it.t === 'type') {
-    h += `<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isDigits(first(it.a)) ? '👆 Hier tippen: Ziffern…' : '👆 Hier tippen und schreiben…'}" ${isDigits(first(it.a)) ? 'inputmode="decimal"' : ''}>
-      ${isDigits(first(it.a)) ? '' : `<div class="keys">${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'].map(c => `<button data-k="${c}">${c}</button>`).join('')}</div>`}`;
+    const dig = isDigits(first(it.a));
+    h += `<input class="inp" id="inp" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${dig ? 'Zahl mit den Tasten unten…' : 'Mit den Tasten unten schreiben…'}">` + keyboard(dig);
   } else if (it.t === 'build') {
     const toks = first(it.a).replace(/[¿?¡!.,]/g, '').split(/\s+/).concat(it.d);
     LS.bank = shuffle(toks).map((w, i) => ({ w, i })); LS.line = [];
@@ -351,8 +360,8 @@ function renderQ() {
   } else if (it.t === 'type') {
     const inp = $('#inp');
     inp.oninput = () => { LS.answer = inp.value; chk.disabled = !inp.value.trim(); };
-    accentKeys(inp, () => { if (!LS.locked) inp.oninput(); }, () => !LS.locked);
-    try { inp.focus({ preventScroll: true }); } catch (e) {} // sofort (im Tipp) – nur so öffnet iOS die Tastatur
+    accentKeys(inp, () => { if (!LS.locked) inp.oninput(); }, () => !LS.locked, '.kb button');
+    if (!matchMedia('(pointer:coarse)').matches) try { inp.focus({ preventScroll: true }); } catch (e) {}
   } else if (it.t === 'build') {
     drawBuild();
   } else if (it.t === 'match') {
@@ -370,13 +379,21 @@ function renderQ() {
   if (it.say) say(it.say);
 }
 // Akzent-Tasten: fügen das Zeichen ein, ohne dass das Feld den Fokus verliert (sonst schließt iOS die Tastatur)
-function accentKeys(el, after, allowed) {
-  $$('.keys button').forEach(b => {
+function keyboard(dig) {
+  const row = (keys, cls = '') => `<div class="row ${cls}">${keys.map(k => k === '⌫' ? '<button class="bs" data-k="⌫" aria-label="Löschen">⌫</button>' : k === ' ' ? '<button class="sp" data-k=" ">Leertaste</button>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`;
+  if (dig) return `<div class="kb num">${row(['1', '2', '3'])}${row(['4', '5', '6'])}${row(['7', '8', '9'])}${row(['.', '0', ':', '⌫'])}</div>`;
+  return `<div class="kb">${row(['á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'], 'acc')}${row('qwertyuiop'.split(''))}${row('asdfghjklñ'.split(''))}${row('zxcvbnm'.split('').concat('⌫'))}${row([' '])}</div>`;
+}
+function accentKeys(el, after, allowed, sel = '.keys button') {
+  $$(sel).forEach(b => {
     const ins = () => {
       if (!allowed()) return;
-      const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
-      el.value = el.value.slice(0, s) + b.dataset.k + el.value.slice(e);
-      el.focus(); try { el.setSelectionRange(s + 1, s + 1); } catch (x) {}
+      const focused = document.activeElement === el;
+      let s = focused ? (el.selectionStart ?? el.value.length) : el.value.length, e = focused ? (el.selectionEnd ?? s) : s;
+      const k = b.dataset.k;
+      if (k === '⌫') { if (s === e && s > 0) s--; el.value = el.value.slice(0, s) + el.value.slice(e); }
+      else { el.value = el.value.slice(0, s) + k + el.value.slice(e); s += k.length; }
+      if (focused) try { el.setSelectionRange(s, s); } catch (x) {}
       after();
     };
     b.addEventListener('touchend', e => { e.preventDefault(); ins(); });
