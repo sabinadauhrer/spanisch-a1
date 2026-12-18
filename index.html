@@ -211,7 +211,7 @@ function say(text, slow) {
   try {
     AUD.pause();
     AUD.onerror = fallback;
-    AUD.src = 'audio/' + hash(c.toLowerCase()) + '.m4a';
+    AUD.src = 'audio/' + hash(c.toLowerCase()) + '.mp3';
     AUD.playbackRate = slow ? .65 : 1;
     try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
     const p = AUD.play(); if (p) p.catch(err => { if (err && err.name !== 'AbortError') fallback(); });
